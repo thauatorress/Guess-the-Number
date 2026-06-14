@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <project source="2.16.2.2.exe" version="1.0">
 This file is intended to be loaded by Logisim http://logisim.altervista.org
-<lib desc="#Wiring" name="0"/>
+<lib desc="#Wiring" name="0">
+    <tool name="Splitter">
+      <a name="facing" val="west"/>
+      <a name="fanout" val="2"/>
+      <a name="incoming" val="2"/>
+    </tool>
+    <tool name="Pin">
+      <a name="width" val="4"/>
+    </tool>
+    <tool name="Tunnel">
+      <a name="facing" val="south"/>
+    </tool>
+  </lib>
   <lib desc="#Gates" name="1"/>
   <lib desc="#TTL" name="2"/>
   <lib desc="#Plexers" name="3">
@@ -23,7 +35,11 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
 </a>
     </tool>
   </lib>
-  <lib desc="#I/O" name="6"/>
+  <lib desc="#I/O" name="6">
+    <tool name="Button">
+      <a name="facing" val="north"/>
+    </tool>
+  </lib>
   <lib desc="#Base" name="7">
     <tool name="Text Tool">
       <a name="text" val=""/>
@@ -56,21 +72,19 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
       <a name="valign" val="base"/>
     </tool>
     <tool lib="0" name="Pin">
-      <a name="facing" val="north"/>
-      <a name="width" val="4"/>
+      <a name="facing" val="west"/>
       <a name="tristate" val="false"/>
     </tool>
     <tool lib="0" name="Pin">
-      <a name="facing" val="west"/>
+      <a name="facing" val="south"/>
       <a name="output" val="true"/>
     </tool>
-    <tool lib="1" name="NOT Gate"/>
-    <tool lib="1" name="AND Gate">
-      <a name="inputs" val="3"/>
-      <a name="negate0" val="true"/>
+    <tool lib="1" name="NOT Gate">
+      <a name="facing" val="north"/>
     </tool>
+    <tool lib="1" name="AND Gate"/>
     <tool lib="1" name="OR Gate">
-      <a name="inputs" val="5"/>
+      <a name="inputs" val="3"/>
     </tool>
   </toolbar>
   <circuit name="main">
@@ -86,93 +100,86 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
     <a name="clabelup" val="east"/>
     <a name="clabelfont" val="Dialog plain 12"/>
     <a name="clabelcolor" val="#000000"/>
-    <wire from="(810,670)" to="(960,670)"/>
-    <wire from="(810,580)" to="(810,670)"/>
-    <wire from="(810,670)" to="(810,840)"/>
-    <wire from="(840,680)" to="(960,680)"/>
-    <wire from="(840,580)" to="(840,680)"/>
-    <wire from="(840,680)" to="(840,840)"/>
-    <wire from="(870,690)" to="(960,690)"/>
-    <wire from="(870,580)" to="(870,690)"/>
-    <wire from="(870,690)" to="(870,840)"/>
-    <wire from="(900,700)" to="(960,700)"/>
-    <wire from="(900,700)" to="(900,840)"/>
-    <wire from="(900,580)" to="(900,700)"/>
-    <wire from="(1090,540)" to="(1090,580)"/>
-    <wire from="(990,540)" to="(1090,540)"/>
-    <wire from="(990,540)" to="(990,630)"/>
-    <wire from="(1080,550)" to="(1080,580)"/>
-    <wire from="(1000,550)" to="(1000,640)"/>
-    <wire from="(1000,550)" to="(1080,550)"/>
-    <wire from="(990,640)" to="(1000,640)"/>
-    <wire from="(1070,560)" to="(1070,580)"/>
-    <wire from="(1010,560)" to="(1070,560)"/>
-    <wire from="(1010,560)" to="(1010,650)"/>
-    <wire from="(990,650)" to="(1010,650)"/>
-    <wire from="(1080,640)" to="(1080,650)"/>
-    <wire from="(1020,650)" to="(1080,650)"/>
-    <wire from="(1020,650)" to="(1020,660)"/>
-    <wire from="(990,660)" to="(1020,660)"/>
-    <wire from="(1070,640)" to="(1070,660)"/>
-    <wire from="(1030,660)" to="(1070,660)"/>
-    <wire from="(1030,660)" to="(1030,670)"/>
-    <wire from="(990,670)" to="(1030,670)"/>
-    <wire from="(1060,640)" to="(1060,670)"/>
-    <wire from="(1040,670)" to="(1060,670)"/>
-    <wire from="(1040,670)" to="(1040,680)"/>
-    <wire from="(990,680)" to="(1040,680)"/>
-    <wire from="(1140,540)" to="(1140,580)"/>
-    <wire from="(1140,540)" to="(1190,540)"/>
-    <wire from="(1190,540)" to="(1190,690)"/>
-    <wire from="(990,690)" to="(1190,690)"/>
-    <wire from="(1130,550)" to="(1130,580)"/>
-    <wire from="(1130,550)" to="(1180,550)"/>
-    <wire from="(1180,550)" to="(1180,700)"/>
-    <wire from="(990,700)" to="(1180,700)"/>
-    <wire from="(1120,560)" to="(1120,580)"/>
-    <wire from="(1120,560)" to="(1170,560)"/>
-    <wire from="(990,710)" to="(1170,710)"/>
-    <wire from="(1170,560)" to="(1170,710)"/>
-    <wire from="(1110,570)" to="(1110,580)"/>
-    <wire from="(1110,570)" to="(1160,570)"/>
-    <wire from="(1160,570)" to="(1160,720)"/>
-    <wire from="(990,720)" to="(1160,720)"/>
-    <wire from="(1130,640)" to="(1130,730)"/>
-    <wire from="(990,730)" to="(1130,730)"/>
-    <wire from="(990,740)" to="(1120,740)"/>
-    <wire from="(1120,640)" to="(1120,740)"/>
-    <wire from="(990,750)" to="(1110,750)"/>
-    <wire from="(1110,640)" to="(1110,750)"/>
-    <comp lib="6" loc="(1110,580)" name="7-Segment Display"/>
-    <comp loc="(990,630)" name="1.1 - DECODER"/>
-    <comp lib="0" loc="(810,840)" name="Pin">
+    <wire from="(1460,820)" to="(1460,840)"/>
+    <wire from="(1470,810)" to="(1470,840)"/>
+    <wire from="(1400,900)" to="(1400,930)"/>
+    <wire from="(1470,900)" to="(1470,990)"/>
+    <wire from="(1370,920)" to="(1410,920)"/>
+    <wire from="(1330,800)" to="(1330,890)"/>
+    <wire from="(1340,810)" to="(1340,900)"/>
+    <wire from="(1360,910)" to="(1420,910)"/>
+    <wire from="(1480,800)" to="(1530,800)"/>
+    <wire from="(1470,810)" to="(1520,810)"/>
+    <wire from="(1460,820)" to="(1510,820)"/>
+    <wire from="(1450,830)" to="(1500,830)"/>
+    <wire from="(1330,1010)" to="(1450,1010)"/>
+    <wire from="(1450,830)" to="(1450,840)"/>
+    <wire from="(1420,900)" to="(1420,910)"/>
+    <wire from="(1330,950)" to="(1530,950)"/>
+    <wire from="(1450,900)" to="(1450,1010)"/>
+    <wire from="(1380,930)" to="(1400,930)"/>
+    <wire from="(1480,800)" to="(1480,840)"/>
+    <wire from="(1410,900)" to="(1410,920)"/>
+    <wire from="(1530,800)" to="(1530,950)"/>
+    <wire from="(1520,810)" to="(1520,960)"/>
+    <wire from="(1510,820)" to="(1510,970)"/>
+    <wire from="(1500,830)" to="(1500,980)"/>
+    <wire from="(1330,980)" to="(1500,980)"/>
+    <wire from="(1330,800)" to="(1430,800)"/>
+    <wire from="(1330,930)" to="(1370,930)"/>
+    <wire from="(1330,960)" to="(1520,960)"/>
+    <wire from="(1330,970)" to="(1510,970)"/>
+    <wire from="(1330,940)" to="(1380,940)"/>
+    <wire from="(1360,910)" to="(1360,920)"/>
+    <wire from="(1370,920)" to="(1370,930)"/>
+    <wire from="(1380,930)" to="(1380,940)"/>
+    <wire from="(1330,990)" to="(1470,990)"/>
+    <wire from="(1330,900)" to="(1340,900)"/>
+    <wire from="(1330,1000)" to="(1460,1000)"/>
+    <wire from="(1460,900)" to="(1460,1000)"/>
+    <wire from="(1330,920)" to="(1360,920)"/>
+    <wire from="(1330,910)" to="(1350,910)"/>
+    <wire from="(1430,800)" to="(1430,840)"/>
+    <wire from="(1280,940)" to="(1290,940)"/>
+    <wire from="(1290,930)" to="(1300,930)"/>
+    <wire from="(1290,960)" to="(1300,960)"/>
+    <wire from="(1290,940)" to="(1300,940)"/>
+    <wire from="(1290,950)" to="(1300,950)"/>
+    <wire from="(1000,940)" to="(1030,940)"/>
+    <wire from="(1000,940)" to="(1000,960)"/>
+    <wire from="(1340,810)" to="(1420,810)"/>
+    <wire from="(1420,810)" to="(1420,840)"/>
+    <wire from="(1350,820)" to="(1350,910)"/>
+    <wire from="(1350,820)" to="(1410,820)"/>
+    <wire from="(1410,820)" to="(1410,840)"/>
+    <wire from="(1270,970)" to="(1270,1050)"/>
+    <wire from="(1270,900)" to="(1270,970)"/>
+    <comp lib="6" loc="(1000,960)" name="Button">
       <a name="facing" val="north"/>
-      <a name="tristate" val="false"/>
-      <a name="label" val="A"/>
+      <a name="label" val="NEW"/>
       <a name="labelloc" val="south"/>
     </comp>
-    <comp lib="0" loc="(900,840)" name="Pin">
-      <a name="facing" val="north"/>
+    <comp lib="5" loc="(1060,950)" name="Random">
+      <a name="width" val="4"/>
+    </comp>
+    <comp loc="(1330,890)" name=" 1.1 - DECODER"/>
+    <comp lib="0" loc="(1270,1050)" name="Pin">
+      <a name="width" val="4"/>
       <a name="tristate" val="false"/>
-      <a name="label" val="D"/>
+      <a name="label" val="CHUTE"/>
       <a name="labelloc" val="south"/>
     </comp>
-    <comp lib="6" loc="(1060,580)" name="7-Segment Display"/>
-    <comp lib="0" loc="(870,840)" name="Pin">
-      <a name="facing" val="north"/>
-      <a name="tristate" val="false"/>
-      <a name="label" val="C"/>
-      <a name="labelloc" val="south"/>
+    <comp lib="6" loc="(1450,840)" name="7-Segment Display"/>
+    <comp lib="0" loc="(1270,970)" name="Splitter">
+      <a name="bit0" val="3"/>
+      <a name="bit1" val="2"/>
+      <a name="bit2" val="1"/>
+      <a name="bit3" val="0"/>
     </comp>
-    <comp lib="0" loc="(840,840)" name="Pin">
-      <a name="facing" val="north"/>
-      <a name="tristate" val="false"/>
-      <a name="label" val="B"/>
-      <a name="labelloc" val="south"/>
-    </comp>
+    <comp lib="6" loc="(1400,840)" name="7-Segment Display"/>
   </circuit>
-  <circuit name="1.1 - DECODER">
-    <a name="circuit" val="1.1 - DECODER"/>
+  <circuit name=" 1.1 - DECODER">
+    <a name="circuit" val=" 1.1 - DECODER"/>
     <a name="clabel" val=""/>
     <a name="clabelup" val="east"/>
     <a name="clabelfont" val="Dialog plain 12"/>
@@ -237,83 +244,83 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
     <wire from="(510,440)" to="(530,440)"/>
     <wire from="(530,440)" to="(530,490)"/>
     <wire from="(530,490)" to="(590,490)"/>
-    <comp lib="0" loc="(580,300)" name="Pin">
+    <comp lib="0" loc="(590,610)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
-      <a name="label" val="D - e"/>
-    </comp>
-    <comp lib="0" loc="(590,530)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="U - c"/>
-    </comp>
-    <comp lib="0" loc="(590,490)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="U - g"/>
+      <a name="label" val="U - e"/>
     </comp>
     <comp lib="0" loc="(280,270)" name="Pin">
       <a name="tristate" val="false"/>
       <a name="label" val="D"/>
     </comp>
-    <comp lib="0" loc="(590,410)" name="Pin">
+    <comp lib="0" loc="(580,300)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
-      <a name="label" val="U - a"/>
-    </comp>
-    <comp loc="(510,300)" name=" 1.1.1 DECODER - Dezenas"/>
-    <comp lib="0" loc="(580,260)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="D - d"/>
-    </comp>
-    <comp lib="0" loc="(580,100)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="D - b"/>
-    </comp>
-    <comp loc="(510,380)" name=" 1.1.2 DECODER - Unidades"/>
-    <comp lib="0" loc="(580,140)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="D - a"/>
-    </comp>
-    <comp lib="0" loc="(580,220)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="D - c"/>
-    </comp>
-    <comp lib="0" loc="(280,190)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="B"/>
-    </comp>
-    <comp lib="0" loc="(580,180)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="D - f"/>
-    </comp>
-    <comp lib="0" loc="(280,230)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="C"/>
-    </comp>
-    <comp lib="0" loc="(280,150)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="A"/>
-    </comp>
-    <comp lib="0" loc="(590,570)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="U - d"/>
+      <a name="label" val="D - e"/>
     </comp>
     <comp lib="0" loc="(590,450)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="label" val="U - f"/>
     </comp>
-    <comp lib="0" loc="(590,610)" name="Pin">
+    <comp lib="0" loc="(580,180)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
-      <a name="label" val="U - e"/>
+      <a name="label" val="D - f"/>
+    </comp>
+    <comp lib="0" loc="(590,490)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="U - g"/>
+    </comp>
+    <comp lib="0" loc="(590,530)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="U - c"/>
+    </comp>
+    <comp lib="0" loc="(580,100)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="D - b"/>
+    </comp>
+    <comp lib="0" loc="(280,190)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="B"/>
+    </comp>
+    <comp lib="0" loc="(280,230)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="C"/>
+    </comp>
+    <comp lib="0" loc="(590,570)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="U - d"/>
+    </comp>
+    <comp loc="(510,300)" name="  1.1.1 DECODER - Dezenas"/>
+    <comp loc="(510,380)" name="  1.1.2 DECODER - Unidades"/>
+    <comp lib="0" loc="(580,220)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="D - c"/>
+    </comp>
+    <comp lib="0" loc="(280,150)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="A"/>
+    </comp>
+    <comp lib="0" loc="(590,410)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="U - a"/>
+    </comp>
+    <comp lib="0" loc="(580,140)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="D - a"/>
+    </comp>
+    <comp lib="0" loc="(580,260)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="D - d"/>
     </comp>
     <comp lib="0" loc="(590,370)" name="Pin">
       <a name="facing" val="west"/>
@@ -321,100 +328,100 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
       <a name="label" val="U - b"/>
     </comp>
   </circuit>
-  <circuit name=" 1.1.1 DECODER - Dezenas">
-    <a name="circuit" val=" 1.1.1 DECODER - Dezenas"/>
+  <circuit name="  1.1.1 DECODER - Dezenas">
+    <a name="circuit" val="  1.1.1 DECODER - Dezenas"/>
     <a name="clabel" val=""/>
     <a name="clabelup" val="east"/>
     <a name="clabelfont" val="Dialog plain 12"/>
     <a name="clabelcolor" val="#000000"/>
-    <wire from="(320,140)" to="(320,160)"/>
-    <wire from="(310,150)" to="(310,170)"/>
-    <wire from="(330,130)" to="(330,150)"/>
-    <wire from="(250,230)" to="(250,250)"/>
-    <wire from="(260,140)" to="(260,170)"/>
-    <wire from="(310,220)" to="(350,220)"/>
-    <wire from="(380,210)" to="(420,210)"/>
-    <wire from="(400,110)" to="(440,110)"/>
-    <wire from="(250,230)" to="(350,230)"/>
-    <wire from="(440,110)" to="(440,210)"/>
-    <wire from="(320,160)" to="(350,160)"/>
-    <wire from="(330,200)" to="(350,200)"/>
-    <wire from="(250,130)" to="(330,130)"/>
-    <wire from="(250,170)" to="(260,170)"/>
-    <wire from="(320,160)" to="(320,210)"/>
-    <wire from="(310,170)" to="(310,220)"/>
-    <wire from="(330,150)" to="(330,200)"/>
-    <wire from="(270,150)" to="(270,210)"/>
-    <wire from="(400,90)" to="(470,90)"/>
-    <wire from="(260,140)" to="(320,140)"/>
-    <wire from="(420,170)" to="(470,170)"/>
-    <wire from="(420,130)" to="(470,130)"/>
-    <wire from="(400,90)" to="(400,110)"/>
-    <wire from="(270,150)" to="(310,150)"/>
-    <wire from="(310,170)" to="(350,170)"/>
-    <wire from="(440,290)" to="(470,290)"/>
-    <wire from="(440,250)" to="(470,250)"/>
-    <wire from="(440,210)" to="(470,210)"/>
-    <wire from="(320,210)" to="(350,210)"/>
-    <wire from="(330,150)" to="(350,150)"/>
-    <wire from="(380,160)" to="(400,160)"/>
-    <wire from="(440,210)" to="(440,250)"/>
-    <wire from="(440,250)" to="(440,290)"/>
-    <wire from="(420,130)" to="(420,170)"/>
-    <wire from="(420,170)" to="(420,210)"/>
-    <wire from="(250,210)" to="(270,210)"/>
-    <wire from="(400,110)" to="(400,160)"/>
-    <comp lib="0" loc="(470,210)" name="Pin">
+    <wire from="(240,110)" to="(300,110)"/>
+    <wire from="(400,140)" to="(450,140)"/>
+    <wire from="(400,100)" to="(450,100)"/>
+    <wire from="(380,60)" to="(380,80)"/>
+    <wire from="(250,120)" to="(290,120)"/>
+    <wire from="(290,140)" to="(330,140)"/>
+    <wire from="(420,260)" to="(450,260)"/>
+    <wire from="(420,220)" to="(450,220)"/>
+    <wire from="(420,180)" to="(450,180)"/>
+    <wire from="(300,180)" to="(330,180)"/>
+    <wire from="(310,120)" to="(330,120)"/>
+    <wire from="(360,130)" to="(380,130)"/>
+    <wire from="(420,180)" to="(420,220)"/>
+    <wire from="(420,220)" to="(420,260)"/>
+    <wire from="(400,100)" to="(400,140)"/>
+    <wire from="(400,140)" to="(400,180)"/>
+    <wire from="(230,180)" to="(250,180)"/>
+    <wire from="(380,80)" to="(380,130)"/>
+    <wire from="(300,110)" to="(300,130)"/>
+    <wire from="(290,120)" to="(290,140)"/>
+    <wire from="(310,100)" to="(310,120)"/>
+    <wire from="(230,200)" to="(230,220)"/>
+    <wire from="(290,190)" to="(330,190)"/>
+    <wire from="(240,110)" to="(240,140)"/>
+    <wire from="(360,180)" to="(400,180)"/>
+    <wire from="(380,80)" to="(420,80)"/>
+    <wire from="(230,200)" to="(330,200)"/>
+    <wire from="(420,80)" to="(420,180)"/>
+    <wire from="(300,130)" to="(330,130)"/>
+    <wire from="(310,170)" to="(330,170)"/>
+    <wire from="(230,100)" to="(310,100)"/>
+    <wire from="(230,140)" to="(240,140)"/>
+    <wire from="(300,130)" to="(300,180)"/>
+    <wire from="(290,140)" to="(290,190)"/>
+    <wire from="(310,120)" to="(310,170)"/>
+    <wire from="(250,120)" to="(250,180)"/>
+    <wire from="(380,60)" to="(450,60)"/>
+    <comp loc="(360,180)" name="    Entrada b,c (Dezena) - Decoder"/>
+    <comp lib="0" loc="(450,180)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="label" val="d"/>
     </comp>
-    <comp lib="0" loc="(250,250)" name="Pin">
+    <comp lib="0" loc="(230,220)" name="Pin">
       <a name="tristate" val="false"/>
       <a name="label" val="D"/>
     </comp>
-    <comp lib="0" loc="(250,170)" name="Pin">
+    <comp lib="0" loc="(230,140)" name="Pin">
       <a name="tristate" val="false"/>
       <a name="label" val="B"/>
     </comp>
-    <comp lib="0" loc="(470,250)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="e"/>
-    </comp>
-    <comp lib="0" loc="(470,290)" name="Pin">
+    <comp lib="0" loc="(450,260)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="label" val="f"/>
     </comp>
-    <comp lib="0" loc="(470,170)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="c"/>
-    </comp>
-    <comp lib="0" loc="(250,130)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="A"/>
-    </comp>
-    <comp loc="(380,160)" name="   Entrada a,d,e,f (Dezena) - Decoder"/>
-    <comp lib="0" loc="(470,90)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="a"/>
-    </comp>
-    <comp lib="0" loc="(470,130)" name="Pin">
+    <comp lib="0" loc="(450,100)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="label" val="b"/>
     </comp>
-    <comp lib="0" loc="(250,210)" name="Pin">
+    <comp lib="0" loc="(450,220)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="e"/>
+    </comp>
+    <comp lib="0" loc="(450,60)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="a"/>
+    </comp>
+    <comp lib="0" loc="(230,180)" name="Pin">
       <a name="tristate" val="false"/>
       <a name="label" val="C"/>
     </comp>
-    <comp loc="(380,210)" name="   Entrada b,c (Dezena) - Decoder"/>
+    <comp lib="0" loc="(450,140)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="c"/>
+    </comp>
+    <comp loc="(360,130)" name="    Entrada a,d,e,f (Dezena) - Decoder"/>
+    <comp lib="0" loc="(230,100)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="A"/>
+    </comp>
   </circuit>
-  <circuit name="   Entrada a,d,e,f (Dezena) - Decoder">
-    <a name="circuit" val="   Entrada a,d,e,f (Dezena) - Decoder"/>
+  <circuit name="    Entrada a,d,e,f (Dezena) - Decoder">
+    <a name="circuit" val="    Entrada a,d,e,f (Dezena) - Decoder"/>
     <a name="clabel" val=""/>
     <a name="clabelup" val="east"/>
     <a name="clabelfont" val="Dialog plain 12"/>
@@ -431,13 +438,19 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
     <wire from="(490,420)" to="(560,420)"/>
     <wire from="(490,370)" to="(500,370)"/>
     <wire from="(500,370)" to="(500,390)"/>
-    <comp lib="0" loc="(490,370)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="A"/>
-    </comp>
+    <comp lib="1" loc="(650,410)" name="OR Gate"/>
+    <comp lib="1" loc="(590,390)" name="NOT Gate"/>
     <comp lib="0" loc="(490,420)" name="Pin">
       <a name="tristate" val="false"/>
       <a name="label" val="B"/>
+    </comp>
+    <comp lib="1" loc="(600,430)" name="AND Gate">
+      <a name="negate0" val="true"/>
+      <a name="negate1" val="true"/>
+    </comp>
+    <comp lib="0" loc="(490,370)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="A"/>
     </comp>
     <comp lib="0" loc="(690,410)" name="Pin">
       <a name="facing" val="west"/>
@@ -448,15 +461,9 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
       <a name="tristate" val="false"/>
       <a name="label" val="C"/>
     </comp>
-    <comp lib="1" loc="(600,430)" name="AND Gate">
-      <a name="negate0" val="true"/>
-      <a name="negate1" val="true"/>
-    </comp>
-    <comp lib="1" loc="(590,390)" name="NOT Gate"/>
-    <comp lib="1" loc="(650,410)" name="OR Gate"/>
   </circuit>
-  <circuit name="   Entrada b,c (Dezena) - Decoder">
-    <a name="circuit" val="   Entrada b,c (Dezena) - Decoder"/>
+  <circuit name="    Entrada b,c (Dezena) - Decoder">
+    <a name="circuit" val="    Entrada b,c (Dezena) - Decoder"/>
     <a name="clabel" val=""/>
     <a name="clabelup" val="east"/>
     <a name="clabelfont" val="Dialog plain 12"/>
@@ -490,7 +497,7 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
     <wire from="(310,160)" to="(340,160)"/>
     <wire from="(340,150)" to="(340,160)"/>
     <wire from="(340,160)" to="(340,170)"/>
-    <comp lib="1" loc="(390,280)" name="OR Gate">
+    <comp lib="1" loc="(390,240)" name="OR Gate">
       <a name="negate0" val="true"/>
     </comp>
     <comp lib="0" loc="(310,200)" name="Pin">
@@ -501,14 +508,10 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
       <a name="tristate" val="false"/>
       <a name="label" val="A"/>
     </comp>
-    <comp lib="0" loc="(310,280)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="D"/>
-    </comp>
-    <comp lib="1" loc="(390,200)" name="OR Gate">
+    <comp lib="1" loc="(390,160)" name="OR Gate">
       <a name="negate0" val="true"/>
     </comp>
-    <comp lib="1" loc="(390,240)" name="OR Gate">
+    <comp lib="1" loc="(390,280)" name="OR Gate">
       <a name="negate0" val="true"/>
     </comp>
     <comp lib="0" loc="(520,220)" name="Pin">
@@ -519,16 +522,20 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
     <comp lib="1" loc="(450,220)" name="OR Gate">
       <a name="inputs" val="4"/>
     </comp>
+    <comp lib="1" loc="(390,200)" name="OR Gate">
+      <a name="negate0" val="true"/>
+    </comp>
     <comp lib="0" loc="(310,240)" name="Pin">
       <a name="tristate" val="false"/>
       <a name="label" val="C"/>
     </comp>
-    <comp lib="1" loc="(390,160)" name="OR Gate">
-      <a name="negate0" val="true"/>
+    <comp lib="0" loc="(310,280)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="D"/>
     </comp>
   </circuit>
-  <circuit name=" 1.1.2 DECODER - Unidades">
-    <a name="circuit" val=" 1.1.2 DECODER - Unidades"/>
+  <circuit name="  1.1.2 DECODER - Unidades">
+    <a name="circuit" val="  1.1.2 DECODER - Unidades"/>
     <a name="clabel" val=""/>
     <a name="clabelup" val="east"/>
     <a name="clabelfont" val="Dialog plain 12"/>
@@ -608,67 +615,67 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
     <wire from="(450,310)" to="(510,310)"/>
     <wire from="(450,260)" to="(510,260)"/>
     <wire from="(450,210)" to="(510,210)"/>
-    <comp loc="(450,360)" name="   Entrada d (Unidades) - Decoder"/>
-    <comp lib="0" loc="(170,280)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="A"/>
-    </comp>
-    <comp loc="(450,510)" name="   Entrada g (Unidades) - Decoder"/>
-    <comp loc="(450,310)" name="   Entrada c (Unidades) - Decoder"/>
-    <comp lib="0" loc="(510,310)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="c"/>
-    </comp>
-    <comp loc="(450,210)" name="   Entrada a (Unidades) - Decoder"/>
+    <comp loc="(450,210)" name="    Entrada a (Unidades) - Decoder"/>
+    <comp loc="(450,360)" name="    Entrada d (Unidades) - Decoder"/>
+    <comp loc="(450,510)" name="    Entrada g (Unidades) - Decoder"/>
     <comp lib="0" loc="(510,260)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="label" val="b"/>
-    </comp>
-    <comp lib="0" loc="(170,360)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="C"/>
-    </comp>
-    <comp lib="0" loc="(510,360)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="d"/>
-    </comp>
-    <comp lib="0" loc="(170,320)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="B"/>
     </comp>
     <comp lib="0" loc="(510,460)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="label" val="f"/>
     </comp>
+    <comp lib="0" loc="(170,280)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="A"/>
+    </comp>
+    <comp loc="(450,310)" name="    Entrada c (Unidades) - Decoder"/>
+    <comp loc="(450,260)" name="    Entrada b (Unidades) - Decoder"/>
     <comp lib="0" loc="(510,410)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="label" val="e"/>
     </comp>
-    <comp loc="(450,460)" name="   Entrada f (Unidades) - Decoder"/>
+    <comp lib="0" loc="(510,360)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="d"/>
+    </comp>
+    <comp loc="(450,460)" name="    Entrada f (Unidades) - Decoder"/>
+    <comp lib="0" loc="(170,360)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="C"/>
+    </comp>
+    <comp loc="(450,410)" name="    Entrada e (Unidades) - Decoder"/>
     <comp lib="0" loc="(170,400)" name="Pin">
       <a name="tristate" val="false"/>
       <a name="label" val="D"/>
-    </comp>
-    <comp lib="0" loc="(510,510)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="g"/>
     </comp>
     <comp lib="0" loc="(510,210)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="label" val="a"/>
     </comp>
-    <comp loc="(450,410)" name="   Entrada e (Unidades) - Decoder"/>
-    <comp loc="(450,260)" name="   Entrada b (Unidades) - Decoder"/>
+    <comp lib="0" loc="(510,510)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="g"/>
+    </comp>
+    <comp lib="0" loc="(510,310)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="c"/>
+    </comp>
+    <comp lib="0" loc="(170,320)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="B"/>
+    </comp>
   </circuit>
-  <circuit name="   Entrada a (Unidades) - Decoder">
-    <a name="circuit" val="   Entrada a (Unidades) - Decoder"/>
+  <circuit name="    Entrada a (Unidades) - Decoder">
+    <a name="circuit" val="    Entrada a (Unidades) - Decoder"/>
     <a name="clabel" val=""/>
     <a name="clabelup" val="east"/>
     <a name="clabelfont" val="Dialog plain 12"/>
@@ -704,44 +711,44 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
     <wire from="(450,240)" to="(450,250)"/>
     <wire from="(450,250)" to="(490,250)"/>
     <wire from="(520,260)" to="(560,260)"/>
-    <comp lib="1" loc="(450,200)" name="AND Gate">
+    <comp lib="1" loc="(450,240)" name="AND Gate">
       <a name="negate0" val="true"/>
-      <a name="negate1" val="true"/>
+    </comp>
+    <comp lib="1" loc="(520,260)" name="OR Gate">
+      <a name="inputs" val="4"/>
+    </comp>
+    <comp lib="0" loc="(290,200)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="A"/>
     </comp>
     <comp lib="0" loc="(560,260)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="label" val="a"/>
     </comp>
-    <comp lib="0" loc="(290,240)" name="Pin">
+    <comp lib="0" loc="(290,280)" name="Pin">
       <a name="tristate" val="false"/>
-      <a name="label" val="B"/>
+      <a name="label" val="C"/>
+    </comp>
+    <comp lib="1" loc="(450,320)" name="AND Gate"/>
+    <comp lib="1" loc="(450,280)" name="AND Gate">
+      <a name="negate1" val="true"/>
+    </comp>
+    <comp lib="1" loc="(450,200)" name="AND Gate">
+      <a name="negate0" val="true"/>
+      <a name="negate1" val="true"/>
     </comp>
     <comp lib="0" loc="(290,320)" name="Pin">
       <a name="tristate" val="false"/>
       <a name="label" val="D"/>
     </comp>
-    <comp lib="1" loc="(450,240)" name="AND Gate">
-      <a name="negate0" val="true"/>
-    </comp>
-    <comp lib="0" loc="(290,200)" name="Pin">
+    <comp lib="0" loc="(290,240)" name="Pin">
       <a name="tristate" val="false"/>
-      <a name="label" val="A"/>
-    </comp>
-    <comp lib="0" loc="(290,280)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="C"/>
-    </comp>
-    <comp lib="1" loc="(450,280)" name="AND Gate">
-      <a name="negate1" val="true"/>
-    </comp>
-    <comp lib="1" loc="(450,320)" name="AND Gate"/>
-    <comp lib="1" loc="(520,260)" name="OR Gate">
-      <a name="inputs" val="4"/>
+      <a name="label" val="B"/>
     </comp>
   </circuit>
-  <circuit name="   Entrada b (Unidades) - Decoder">
-    <a name="circuit" val="   Entrada b (Unidades) - Decoder"/>
+  <circuit name="    Entrada b (Unidades) - Decoder">
+    <a name="circuit" val="    Entrada b (Unidades) - Decoder"/>
     <a name="clabel" val=""/>
     <a name="clabelup" val="east"/>
     <a name="clabelfont" val="Dialog plain 12"/>
@@ -786,6 +793,25 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
     <wire from="(500,340)" to="(500,370)"/>
     <wire from="(500,340)" to="(540,340)"/>
     <wire from="(570,330)" to="(600,330)"/>
+    <comp lib="1" loc="(570,330)" name="OR Gate">
+      <a name="inputs" val="5"/>
+    </comp>
+    <comp lib="0" loc="(360,280)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="A"/>
+    </comp>
+    <comp lib="1" loc="(500,280)" name="AND Gate">
+      <a name="negate0" val="true"/>
+      <a name="negate1" val="true"/>
+    </comp>
+    <comp lib="1" loc="(500,410)" name="AND Gate">
+      <a name="inputs" val="3"/>
+      <a name="negate0" val="true"/>
+    </comp>
+    <comp lib="0" loc="(360,400)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="D"/>
+    </comp>
     <comp lib="0" loc="(600,330)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
@@ -795,18 +821,11 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
       <a name="inputs" val="3"/>
       <a name="negate1" val="true"/>
     </comp>
-    <comp lib="0" loc="(360,400)" name="Pin">
+    <comp lib="0" loc="(360,360)" name="Pin">
       <a name="tristate" val="false"/>
-      <a name="label" val="D"/>
+      <a name="label" val="C"/>
     </comp>
-    <comp lib="0" loc="(360,280)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="A"/>
-    </comp>
-    <comp lib="1" loc="(500,410)" name="AND Gate">
-      <a name="inputs" val="3"/>
-      <a name="negate0" val="true"/>
-    </comp>
+    <comp lib="1" loc="(490,250)" name="NOT Gate"/>
     <comp lib="0" loc="(360,320)" name="Pin">
       <a name="tristate" val="false"/>
       <a name="label" val="B"/>
@@ -815,21 +834,9 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
       <a name="inputs" val="3"/>
       <a name="negate2" val="true"/>
     </comp>
-    <comp lib="1" loc="(500,280)" name="AND Gate">
-      <a name="negate0" val="true"/>
-      <a name="negate1" val="true"/>
-    </comp>
-    <comp lib="1" loc="(490,250)" name="NOT Gate"/>
-    <comp lib="1" loc="(570,330)" name="OR Gate">
-      <a name="inputs" val="5"/>
-    </comp>
-    <comp lib="0" loc="(360,360)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="C"/>
-    </comp>
   </circuit>
-  <circuit name="   Entrada c (Unidades) - Decoder">
-    <a name="circuit" val="   Entrada c (Unidades) - Decoder"/>
+  <circuit name="    Entrada c (Unidades) - Decoder">
+    <a name="circuit" val="    Entrada c (Unidades) - Decoder"/>
     <a name="clabel" val=""/>
     <a name="clabelup" val="east"/>
     <a name="clabelfont" val="Dialog plain 12"/>
@@ -861,28 +868,21 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
     <wire from="(150,190)" to="(210,190)"/>
     <wire from="(190,240)" to="(240,240)"/>
     <wire from="(350,170)" to="(380,170)"/>
-    <comp lib="1" loc="(280,130)" name="AND Gate">
-      <a name="negate1" val="true"/>
+    <comp lib="0" loc="(150,120)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="A"/>
     </comp>
-    <comp lib="1" loc="(280,230)" name="AND Gate">
-      <a name="inputs" val="3"/>
-      <a name="negate2" val="true"/>
+    <comp lib="1" loc="(350,170)" name="OR Gate">
+      <a name="inputs" val="4"/>
+    </comp>
+    <comp lib="0" loc="(150,160)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="B"/>
     </comp>
     <comp lib="0" loc="(380,170)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="label" val="c"/>
-    </comp>
-    <comp lib="0" loc="(150,240)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="D"/>
-    </comp>
-    <comp lib="1" loc="(350,170)" name="OR Gate">
-      <a name="inputs" val="4"/>
-    </comp>
-    <comp lib="0" loc="(150,120)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="A"/>
     </comp>
     <comp lib="1" loc="(280,190)" name="AND Gate">
       <a name="inputs" val="3"/>
@@ -890,17 +890,24 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
       <a name="negate1" val="true"/>
       <a name="negate2" val="true"/>
     </comp>
-    <comp lib="0" loc="(150,160)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="B"/>
+    <comp lib="1" loc="(280,230)" name="AND Gate">
+      <a name="inputs" val="3"/>
+      <a name="negate2" val="true"/>
     </comp>
     <comp lib="0" loc="(150,200)" name="Pin">
       <a name="tristate" val="false"/>
       <a name="label" val="C"/>
     </comp>
+    <comp lib="0" loc="(150,240)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="D"/>
+    </comp>
+    <comp lib="1" loc="(280,130)" name="AND Gate">
+      <a name="negate1" val="true"/>
+    </comp>
   </circuit>
-  <circuit name="   Entrada d (Unidades) - Decoder">
-    <a name="circuit" val="   Entrada d (Unidades) - Decoder"/>
+  <circuit name="    Entrada d (Unidades) - Decoder">
+    <a name="circuit" val="    Entrada d (Unidades) - Decoder"/>
     <a name="clabel" val=""/>
     <a name="clabelup" val="east"/>
     <a name="clabelfont" val="Dialog plain 12"/>
@@ -962,6 +969,18 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
     <wire from="(230,340)" to="(260,340)"/>
     <wire from="(210,340)" to="(230,340)"/>
     <wire from="(450,270)" to="(500,270)"/>
+    <comp lib="1" loc="(360,340)" name="AND Gate">
+      <a name="inputs" val="3"/>
+      <a name="negate0" val="true"/>
+      <a name="negate1" val="true"/>
+    </comp>
+    <comp lib="1" loc="(450,270)" name="OR Gate">
+      <a name="inputs" val="6"/>
+    </comp>
+    <comp lib="0" loc="(210,300)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="C"/>
+    </comp>
     <comp lib="0" loc="(500,270)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
@@ -971,50 +990,38 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
       <a name="negate0" val="true"/>
       <a name="negate1" val="true"/>
     </comp>
-    <comp lib="1" loc="(450,270)" name="OR Gate">
-      <a name="inputs" val="6"/>
-    </comp>
-    <comp lib="1" loc="(360,340)" name="AND Gate">
+    <comp lib="1" loc="(360,380)" name="AND Gate">
       <a name="inputs" val="3"/>
       <a name="negate0" val="true"/>
+      <a name="negate2" val="true"/>
+    </comp>
+    <comp lib="0" loc="(210,260)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="B"/>
+    </comp>
+    <comp lib="0" loc="(210,340)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="D"/>
+    </comp>
+    <comp lib="1" loc="(360,300)" name="AND Gate">
+      <a name="inputs" val="3"/>
       <a name="negate1" val="true"/>
+    </comp>
+    <comp lib="0" loc="(210,220)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="A"/>
+    </comp>
+    <comp lib="1" loc="(360,260)" name="AND Gate">
+      <a name="inputs" val="3"/>
     </comp>
     <comp lib="1" loc="(360,220)" name="AND Gate">
       <a name="inputs" val="3"/>
       <a name="negate1" val="true"/>
       <a name="negate2" val="true"/>
     </comp>
-    <comp lib="0" loc="(210,340)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="D"/>
-    </comp>
-    <comp lib="0" loc="(210,260)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="B"/>
-    </comp>
-    <comp lib="1" loc="(360,380)" name="AND Gate">
-      <a name="inputs" val="3"/>
-      <a name="negate0" val="true"/>
-      <a name="negate2" val="true"/>
-    </comp>
-    <comp lib="1" loc="(360,300)" name="AND Gate">
-      <a name="inputs" val="3"/>
-      <a name="negate1" val="true"/>
-    </comp>
-    <comp lib="1" loc="(360,260)" name="AND Gate">
-      <a name="inputs" val="3"/>
-    </comp>
-    <comp lib="0" loc="(210,300)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="C"/>
-    </comp>
-    <comp lib="0" loc="(210,220)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="A"/>
-    </comp>
   </circuit>
-  <circuit name="   Entrada e (Unidades) - Decoder">
-    <a name="circuit" val="   Entrada e (Unidades) - Decoder"/>
+  <circuit name="    Entrada e (Unidades) - Decoder">
+    <a name="circuit" val="    Entrada e (Unidades) - Decoder"/>
     <a name="clabel" val=""/>
     <a name="clabelup" val="east"/>
     <a name="clabelfont" val="Dialog plain 12"/>
@@ -1044,9 +1051,22 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
     <wire from="(200,170)" to="(220,170)"/>
     <wire from="(260,250)" to="(310,250)"/>
     <wire from="(420,200)" to="(450,200)"/>
-    <comp lib="0" loc="(200,130)" name="Pin">
+    <comp lib="1" loc="(350,160)" name="AND Gate">
+      <a name="inputs" val="3"/>
+      <a name="negate1" val="true"/>
+      <a name="negate2" val="true"/>
+    </comp>
+    <comp lib="1" loc="(420,200)" name="OR Gate">
+      <a name="inputs" val="3"/>
+    </comp>
+    <comp lib="0" loc="(450,200)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="e"/>
+    </comp>
+    <comp lib="0" loc="(200,170)" name="Pin">
       <a name="tristate" val="false"/>
-      <a name="label" val="A"/>
+      <a name="label" val="B"/>
     </comp>
     <comp lib="1" loc="(350,200)" name="AND Gate">
       <a name="inputs" val="3"/>
@@ -1057,14 +1077,9 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
       <a name="tristate" val="false"/>
       <a name="label" val="C"/>
     </comp>
-    <comp lib="0" loc="(200,170)" name="Pin">
+    <comp lib="0" loc="(200,130)" name="Pin">
       <a name="tristate" val="false"/>
-      <a name="label" val="B"/>
-    </comp>
-    <comp lib="1" loc="(350,160)" name="AND Gate">
-      <a name="inputs" val="3"/>
-      <a name="negate1" val="true"/>
-      <a name="negate2" val="true"/>
+      <a name="label" val="A"/>
     </comp>
     <comp lib="1" loc="(350,240)" name="AND Gate">
       <a name="negate0" val="true"/>
@@ -1074,17 +1089,9 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
       <a name="tristate" val="false"/>
       <a name="label" val="D"/>
     </comp>
-    <comp lib="0" loc="(450,200)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="e"/>
-    </comp>
-    <comp lib="1" loc="(420,200)" name="OR Gate">
-      <a name="inputs" val="3"/>
-    </comp>
   </circuit>
-  <circuit name="   Entrada f (Unidades) - Decoder">
-    <a name="circuit" val="   Entrada f (Unidades) - Decoder"/>
+  <circuit name="    Entrada f (Unidades) - Decoder">
+    <a name="circuit" val="    Entrada f (Unidades) - Decoder"/>
     <a name="clabel" val=""/>
     <a name="clabelup" val="east"/>
     <a name="clabelfont" val="Dialog plain 12"/>
@@ -1156,17 +1163,40 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
     <wire from="(200,370)" to="(340,370)"/>
     <wire from="(190,320)" to="(200,320)"/>
     <wire from="(200,320)" to="(240,320)"/>
-    <comp lib="1" loc="(380,280)" name="AND Gate">
+    <comp lib="1" loc="(380,200)" name="AND Gate">
       <a name="inputs" val="3"/>
       <a name="negate2" val="true"/>
+    </comp>
+    <comp lib="0" loc="(190,320)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="D"/>
     </comp>
     <comp lib="0" loc="(190,280)" name="Pin">
       <a name="tristate" val="false"/>
       <a name="label" val="C"/>
     </comp>
+    <comp lib="1" loc="(380,280)" name="AND Gate">
+      <a name="inputs" val="3"/>
+      <a name="negate2" val="true"/>
+    </comp>
     <comp lib="0" loc="(190,200)" name="Pin">
       <a name="tristate" val="false"/>
       <a name="label" val="A"/>
+    </comp>
+    <comp lib="0" loc="(190,240)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="B"/>
+    </comp>
+    <comp lib="0" loc="(540,240)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="f"/>
+    </comp>
+    <comp lib="1" loc="(380,240)" name="AND Gate">
+      <a name="inputs" val="3"/>
+    </comp>
+    <comp lib="1" loc="(480,240)" name="OR Gate">
+      <a name="inputs" val="6"/>
     </comp>
     <comp lib="1" loc="(380,360)" name="AND Gate">
       <a name="inputs" val="3"/>
@@ -1174,14 +1204,9 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
       <a name="negate1" val="true"/>
       <a name="negate2" val="true"/>
     </comp>
-    <comp lib="1" loc="(480,240)" name="OR Gate">
-      <a name="inputs" val="6"/>
-    </comp>
-    <comp lib="1" loc="(380,240)" name="AND Gate">
+    <comp lib="1" loc="(380,160)" name="AND Gate">
       <a name="inputs" val="3"/>
-    </comp>
-    <comp lib="1" loc="(380,200)" name="AND Gate">
-      <a name="inputs" val="3"/>
+      <a name="negate1" val="true"/>
       <a name="negate2" val="true"/>
     </comp>
     <comp lib="1" loc="(380,320)" name="AND Gate">
@@ -1189,27 +1214,9 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
       <a name="negate0" val="true"/>
       <a name="negate2" val="true"/>
     </comp>
-    <comp lib="0" loc="(190,240)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="B"/>
-    </comp>
-    <comp lib="0" loc="(190,320)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="D"/>
-    </comp>
-    <comp lib="0" loc="(540,240)" name="Pin">
-      <a name="facing" val="west"/>
-      <a name="output" val="true"/>
-      <a name="label" val="f"/>
-    </comp>
-    <comp lib="1" loc="(380,160)" name="AND Gate">
-      <a name="inputs" val="3"/>
-      <a name="negate1" val="true"/>
-      <a name="negate2" val="true"/>
-    </comp>
   </circuit>
-  <circuit name="   Entrada g (Unidades) - Decoder">
-    <a name="circuit" val="   Entrada g (Unidades) - Decoder"/>
+  <circuit name="    Entrada g (Unidades) - Decoder">
+    <a name="circuit" val="    Entrada g (Unidades) - Decoder"/>
     <a name="clabel" val=""/>
     <a name="clabelup" val="east"/>
     <a name="clabelfont" val="Dialog plain 12"/>
@@ -1256,14 +1263,20 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
     <wire from="(320,240)" to="(350,240)"/>
     <wire from="(270,240)" to="(320,240)"/>
     <wire from="(520,310)" to="(550,310)"/>
-    <comp lib="1" loc="(520,310)" name="OR Gate">
-      <a name="inputs" val="5"/>
+    <comp lib="0" loc="(260,330)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="C"/>
     </comp>
     <comp lib="1" loc="(430,230)" name="AND Gate">
       <a name="negate1" val="true"/>
     </comp>
-    <comp lib="1" loc="(430,270)" name="AND Gate">
-      <a name="negate1" val="true"/>
+    <comp lib="0" loc="(260,370)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="D"/>
+    </comp>
+    <comp lib="0" loc="(260,250)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="A"/>
     </comp>
     <comp lib="0" loc="(550,310)" name="Pin">
       <a name="facing" val="west"/>
@@ -1279,23 +1292,331 @@ This file is intended to be loaded by Logisim http://logisim.altervista.org
       <a name="negate0" val="true"/>
       <a name="negate1" val="true"/>
     </comp>
-    <comp lib="0" loc="(260,330)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="C"/>
+    <comp lib="1" loc="(430,270)" name="AND Gate">
+      <a name="negate1" val="true"/>
+    </comp>
+    <comp lib="1" loc="(520,310)" name="OR Gate">
+      <a name="inputs" val="5"/>
     </comp>
     <comp lib="1" loc="(430,310)" name="AND Gate">
       <a name="negate1" val="true"/>
     </comp>
-    <comp lib="0" loc="(260,250)" name="Pin">
-      <a name="tristate" val="false"/>
-      <a name="label" val="A"/>
-    </comp>
     <comp lib="1" loc="(430,350)" name="AND Gate">
       <a name="inputs" val="3"/>
     </comp>
-    <comp lib="0" loc="(260,370)" name="Pin">
+  </circuit>
+  <circuit name=" 1.2 - COMPARADOR">
+    <a name="circuit" val=" 1.2 - COMPARADOR"/>
+    <a name="clabel" val=""/>
+    <a name="clabelup" val="east"/>
+    <a name="clabelfont" val="Dialog plain 12"/>
+    <a name="clabelcolor" val="#000000"/>
+    <wire from="(810,840)" to="(830,840)"/>
+    <wire from="(810,830)" to="(810,840)"/>
+    <wire from="(850,830)" to="(870,830)"/>
+    <wire from="(870,830)" to="(870,840)"/>
+    <wire from="(980,860)" to="(980,890)"/>
+    <wire from="(800,830)" to="(800,890)"/>
+    <wire from="(820,790)" to="(820,800)"/>
+    <wire from="(970,780)" to="(970,840)"/>
+    <wire from="(980,780)" to="(980,790)"/>
+    <wire from="(990,800)" to="(1000,800)"/>
+    <wire from="(990,780)" to="(990,800)"/>
+    <wire from="(970,540)" to="(970,750)"/>
+    <wire from="(990,760)" to="(990,770)"/>
+    <wire from="(980,740)" to="(980,750)"/>
+    <wire from="(950,730)" to="(950,740)"/>
+    <wire from="(950,740)" to="(980,740)"/>
+    <wire from="(960,750)" to="(960,840)"/>
+    <wire from="(940,730)" to="(940,750)"/>
+    <wire from="(940,750)" to="(960,750)"/>
+    <wire from="(810,780)" to="(810,800)"/>
+    <wire from="(930,730)" to="(930,780)"/>
+    <wire from="(930,540)" to="(930,700)"/>
+    <wire from="(940,690)" to="(940,700)"/>
+    <wire from="(910,680)" to="(910,690)"/>
+    <wire from="(910,690)" to="(940,690)"/>
+    <wire from="(800,770)" to="(800,800)"/>
+    <wire from="(890,680)" to="(890,770)"/>
+    <wire from="(900,760)" to="(950,760)"/>
+    <wire from="(950,760)" to="(950,840)"/>
+    <wire from="(900,680)" to="(900,760)"/>
+    <wire from="(890,540)" to="(890,650)"/>
+    <wire from="(900,640)" to="(900,650)"/>
+    <wire from="(870,630)" to="(870,640)"/>
+    <wire from="(870,640)" to="(900,640)"/>
+    <wire from="(940,800)" to="(940,840)"/>
+    <wire from="(860,630)" to="(860,800)"/>
+    <wire from="(860,800)" to="(940,800)"/>
+    <wire from="(790,760)" to="(790,800)"/>
+    <wire from="(790,760)" to="(850,760)"/>
+    <wire from="(850,540)" to="(850,600)"/>
+    <wire from="(810,780)" to="(930,780)"/>
+    <wire from="(800,770)" to="(890,770)"/>
+    <wire from="(820,790)" to="(980,790)"/>
+    <wire from="(850,630)" to="(850,760)"/>
+    <comp lib="0" loc="(980,890)" name="Pin">
+      <a name="facing" val="north"/>
+      <a name="width" val="4"/>
       <a name="tristate" val="false"/>
+      <a name="label" val="CHUTE"/>
+      <a name="labelloc" val="south"/>
+    </comp>
+    <comp loc="(850,600)" name="    Somador">
+      <a name="facing" val="north"/>
+    </comp>
+    <comp lib="0" loc="(1000,800)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="tristate" val="false"/>
+    </comp>
+    <comp loc="(970,750)" name="    Somador">
+      <a name="facing" val="north"/>
+    </comp>
+    <comp lib="0" loc="(800,890)" name="Pin">
+      <a name="facing" val="north"/>
+      <a name="width" val="4"/>
+      <a name="tristate" val="false"/>
+      <a name="label" val="NEW"/>
+      <a name="labelloc" val="south"/>
+    </comp>
+    <comp loc="(890,650)" name="    Somador">
+      <a name="facing" val="north"/>
+    </comp>
+    <comp lib="0" loc="(850,830)" name="Splitter">
+      <a name="facing" val="west"/>
+      <a name="fanout" val="2"/>
+      <a name="incoming" val="2"/>
+      <a name="appear" val="right"/>
+    </comp>
+    <comp lib="0" loc="(930,540)" name="Pin">
+      <a name="facing" val="south"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="0" loc="(830,840)" name="Pin">
+      <a name="facing" val="north"/>
+      <a name="tristate" val="false"/>
+    </comp>
+    <comp lib="0" loc="(870,840)" name="Pin">
+      <a name="facing" val="north"/>
+      <a name="width" val="2"/>
+      <a name="tristate" val="false"/>
+    </comp>
+    <comp loc="(930,700)" name="    Somador">
+      <a name="facing" val="north"/>
+    </comp>
+    <comp lib="0" loc="(980,860)" name="Splitter">
+      <a name="facing" val="north"/>
+    </comp>
+    <comp lib="0" loc="(890,540)" name="Pin">
+      <a name="facing" val="south"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="0" loc="(970,540)" name="Pin">
+      <a name="facing" val="south"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp loc="(790,800)" name="    Compl. de 2 - Gerador de números">
+      <a name="facing" val="north"/>
+    </comp>
+    <comp lib="0" loc="(850,540)" name="Pin">
+      <a name="facing" val="south"/>
+      <a name="output" val="true"/>
+    </comp>
+  </circuit>
+  <circuit name="    Compl. de 2 - Gerador de números">
+    <a name="circuit" val="    Compl. de 2 - Gerador de números"/>
+    <a name="clabel" val=""/>
+    <a name="clabelup" val="east"/>
+    <a name="clabelfont" val="Dialog plain 12"/>
+    <a name="clabelcolor" val="#000000"/>
+    <wire from="(820,880)" to="(970,880)"/>
+    <wire from="(970,850)" to="(990,850)"/>
+    <wire from="(970,850)" to="(970,880)"/>
+    <wire from="(970,840)" to="(990,840)"/>
+    <wire from="(990,860)" to="(990,890)"/>
+    <wire from="(840,820)" to="(870,820)"/>
+    <wire from="(890,820)" to="(920,820)"/>
+    <wire from="(970,810)" to="(970,840)"/>
+    <wire from="(940,810)" to="(970,810)"/>
+    <wire from="(1020,850)" to="(1030,850)"/>
+    <wire from="(1030,820)" to="(1030,850)"/>
+    <wire from="(1120,750)" to="(1130,750)"/>
+    <wire from="(1130,710)" to="(1130,750)"/>
+    <wire from="(1090,760)" to="(1090,810)"/>
+    <wire from="(1080,810)" to="(1090,810)"/>
+    <wire from="(1030,820)" to="(1050,820)"/>
+    <wire from="(1040,750)" to="(1090,750)"/>
+    <wire from="(1040,810)" to="(1050,810)"/>
+    <wire from="(940,800)" to="(1050,800)"/>
+    <wire from="(940,790)" to="(1030,790)"/>
+    <wire from="(1030,740)" to="(1030,790)"/>
+    <wire from="(1030,740)" to="(1090,740)"/>
+    <wire from="(1020,690)" to="(1130,690)"/>
+    <wire from="(1020,690)" to="(1020,780)"/>
+    <wire from="(1020,840)" to="(1230,840)"/>
+    <wire from="(1080,800)" to="(1230,800)"/>
+    <wire from="(1120,740)" to="(1230,740)"/>
+    <wire from="(1160,690)" to="(1230,690)"/>
+    <wire from="(1040,810)" to="(1040,890)"/>
+    <wire from="(1040,700)" to="(1040,750)"/>
+    <wire from="(1040,750)" to="(1040,810)"/>
+    <wire from="(1040,700)" to="(1130,700)"/>
+    <wire from="(940,780)" to="(1020,780)"/>
+    <comp lib="1" loc="(890,820)" name="NOT Gate">
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(1230,740)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="C"/>
+    </comp>
+    <comp lib="0" loc="(1230,800)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="B"/>
+    </comp>
+    <comp lib="0" loc="(1230,840)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="A"/>
+    </comp>
+    <comp lib="0" loc="(1230,690)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
       <a name="label" val="D"/>
     </comp>
+    <comp lib="0" loc="(990,890)" name="Pin">
+      <a name="facing" val="north"/>
+      <a name="tristate" val="false"/>
+      <a name="label" val="Entrada b"/>
+      <a name="labelloc" val="south"/>
+    </comp>
+    <comp loc="(1080,800)" name="    Somador"/>
+    <comp lib="0" loc="(820,880)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="+1"/>
+      <a name="labelloc" val="south"/>
+    </comp>
+    <comp loc="(1160,690)" name="    Somador"/>
+    <comp loc="(1020,840)" name="    Somador"/>
+    <comp lib="0" loc="(840,820)" name="Pin">
+      <a name="width" val="4"/>
+      <a name="tristate" val="false"/>
+      <a name="label" val="NEW"/>
+      <a name="labelloc" val="south"/>
+    </comp>
+    <comp lib="0" loc="(920,820)" name="Splitter">
+      <a name="bit0" val="3"/>
+      <a name="bit1" val="2"/>
+      <a name="bit2" val="1"/>
+      <a name="bit3" val="0"/>
+    </comp>
+    <comp loc="(1120,740)" name="    Somador"/>
+    <comp lib="0" loc="(1040,890)" name="Pin">
+      <a name="facing" val="north"/>
+      <a name="tristate" val="false"/>
+      <a name="label" val="Entrada c"/>
+      <a name="labelloc" val="south"/>
+    </comp>
+  </circuit>
+  <circuit name="    Somador">
+    <a name="circuit" val="    Somador"/>
+    <a name="clabel" val=""/>
+    <a name="clabelup" val="east"/>
+    <a name="clabelfont" val="Dialog plain 12"/>
+    <a name="clabelcolor" val="#000000"/>
+    <wire from="(160,60)" to="(260,60)"/>
+    <wire from="(140,120)" to="(160,120)"/>
+    <wire from="(160,100)" to="(270,100)"/>
+    <wire from="(160,100)" to="(160,120)"/>
+    <wire from="(160,60)" to="(160,100)"/>
+    <wire from="(140,160)" to="(170,160)"/>
+    <wire from="(170,80)" to="(270,80)"/>
+    <wire from="(170,120)" to="(260,120)"/>
+    <wire from="(170,80)" to="(170,120)"/>
+    <wire from="(170,120)" to="(170,160)"/>
+    <wire from="(300,80)" to="(320,80)"/>
+    <wire from="(300,70)" to="(300,80)"/>
+    <wire from="(300,100)" to="(320,100)"/>
+    <wire from="(300,100)" to="(300,110)"/>
+    <wire from="(350,140)" to="(410,140)"/>
+    <wire from="(350,90)" to="(350,140)"/>
+    <wire from="(350,140)" to="(350,180)"/>
+    <wire from="(350,180)" to="(420,180)"/>
+    <wire from="(360,160)" to="(420,160)"/>
+    <wire from="(360,200)" to="(410,200)"/>
+    <wire from="(360,160)" to="(360,200)"/>
+    <wire from="(450,160)" to="(480,160)"/>
+    <wire from="(450,150)" to="(450,160)"/>
+    <wire from="(450,180)" to="(480,180)"/>
+    <wire from="(450,180)" to="(450,190)"/>
+    <wire from="(510,170)" to="(540,170)"/>
+    <wire from="(140,200)" to="(180,200)"/>
+    <wire from="(180,200)" to="(360,200)"/>
+    <wire from="(160,230)" to="(260,230)"/>
+    <wire from="(160,120)" to="(160,230)"/>
+    <wire from="(170,250)" to="(260,250)"/>
+    <wire from="(170,160)" to="(170,250)"/>
+    <wire from="(170,270)" to="(260,270)"/>
+    <wire from="(170,250)" to="(170,270)"/>
+    <wire from="(180,290)" to="(260,290)"/>
+    <wire from="(180,200)" to="(180,290)"/>
+    <wire from="(160,310)" to="(260,310)"/>
+    <wire from="(160,230)" to="(160,310)"/>
+    <wire from="(180,330)" to="(260,330)"/>
+    <wire from="(180,290)" to="(180,330)"/>
+    <wire from="(290,280)" to="(330,280)"/>
+    <wire from="(290,240)" to="(290,270)"/>
+    <wire from="(290,270)" to="(330,270)"/>
+    <wire from="(290,290)" to="(290,320)"/>
+    <wire from="(290,290)" to="(330,290)"/>
+    <wire from="(360,280)" to="(540,280)"/>
+    <comp lib="1" loc="(290,240)" name="AND Gate"/>
+    <comp lib="1" loc="(290,280)" name="AND Gate"/>
+    <comp lib="1" loc="(360,280)" name="OR Gate">
+      <a name="inputs" val="3"/>
+    </comp>
+    <comp lib="1" loc="(300,110)" name="AND Gate">
+      <a name="negate1" val="true"/>
+    </comp>
+    <comp lib="0" loc="(540,170)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="Soma"/>
+      <a name="labelloc" val="east"/>
+    </comp>
+    <comp lib="0" loc="(540,280)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="Carry Out"/>
+      <a name="labelloc" val="east"/>
+    </comp>
+    <comp lib="0" loc="(140,120)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="A"/>
+      <a name="labelloc" val="west"/>
+    </comp>
+    <comp lib="1" loc="(300,70)" name="AND Gate">
+      <a name="negate0" val="true"/>
+    </comp>
+    <comp lib="0" loc="(140,200)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="Carry In"/>
+      <a name="labelloc" val="west"/>
+    </comp>
+    <comp lib="1" loc="(510,170)" name="OR Gate"/>
+    <comp lib="1" loc="(350,90)" name="OR Gate"/>
+    <comp lib="0" loc="(140,160)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="B"/>
+      <a name="labelloc" val="west"/>
+    </comp>
+    <comp lib="1" loc="(450,150)" name="AND Gate">
+      <a name="negate0" val="true"/>
+    </comp>
+    <comp lib="1" loc="(450,190)" name="AND Gate">
+      <a name="negate1" val="true"/>
+    </comp>
+    <comp lib="1" loc="(290,320)" name="AND Gate"/>
   </circuit>
 </project>
