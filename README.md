@@ -1,3 +1,16 @@
+#### `UNIVERSIDADE FEDERAL DO CARIRI - UFCA` 
+#### `CENTRO DE CIÊNCIAS E TECNOLOGIA`
+#### `BACHARELADO EM CIÊNCIA DA COMPUTAÇÃO`
+
+#### `DISCENTE: Thauã Torres Saraiva`
+
+#### `GUESS THE NUMBER: Desenvolvimento de um jogo de adivinhação baseado em lógica digital e circuitos combinacionais na plataforma Logisim.`
+
+#### `Trabalho apresentado à Universidade Federal do Cariri - UFCA, como requisito avaliativo para a formação da nota da disciplina de Circuitos Digitais.`
+#### `Professor(a): Dr. Ramon Santos Nepomuceno.`
+
+#### `JUAZEIRO DO NORTE - CE - 2026.`
+
 ##### 1.0 INTRODUÇÃO
   O projeto “Guess The Number” tem como objetivo o desenvolvimento de um jogo interativo que possibilita ao jogador desafiar suas habilidades de adivinhação por meio de um sistema de circuitos digitais capaz de receber, processar, comparar e retornar informações ao usuário. O projeto foi desenvolvido integralmente na plataforma Logisim, uma ferramenta educacional destinada à simulação e análise de circuitos digitais.
   
